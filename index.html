@@ -52,6 +52,8 @@
     --v-t-xs: clamp(0.8125rem, 0.79rem + 0.12vw, 0.85rem);
     --v-t-sm: clamp(0.9375rem, 0.9rem + 0.18vw, 1rem);
     --v-section: clamp(3.75rem, 8vw, 7.5rem);
+    /* общий левый край: там, где начинается .v-wrap (как блок «Запросы») */
+    --v-edge: var(--v-edge-px, max(var(--v-gutter), calc(50vw - 38rem)));
   }
   html, body { margin: 0; background: #efe7d8; }
   body { -webkit-font-smoothing: antialiased; }
@@ -65,7 +67,7 @@
 
   /* ---- шапка ------------------------------------------------------------------ */
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--v-4);
-    padding: var(--v-3) var(--v-gutter);
+    padding: var(--v-3) var(--v-edge);
     background: rgb(239 231 216 / 0); transition: background-color .3s var(--v-ease-out), box-shadow .3s var(--v-ease-out); }
   .bar.is-scrolled { background: rgb(239 231 216 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--v-hair); }
   .bar__mark { font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-lg); letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; white-space: nowrap; }
@@ -86,11 +88,11 @@
 
   /* ---- 1 · hero: комната рисунком, оффер слева, шторка «комната готова» --------- */
   /* рисунок комнаты: живёт прямо на бумаге страницы, справа внизу; шторка «дорисовывает» второе кресло */
-  .hero__art { position: absolute; z-index: 1; right: var(--v-gutter); bottom: clamp(13rem, 33vh, 20rem); width: min(52vw, 42rem); margin: 0; aspect-ratio: 16 / 9; }
+  .hero__art { position: absolute; z-index: 1; right: var(--v-edge); bottom: clamp(15rem, 38vh, 22rem); width: min(52vw, 42rem); margin: 0; aspect-ratio: 16 / 9; }
   .hero__art-layer { position: absolute; inset: 0; display: block; }
   .hero__art-layer img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   .hero__art-ready { clip-path: inset(100% 0 0 0); }
-  .hero__copy { top: clamp(5.5rem, 13vh, 9rem); left: var(--v-gutter); max-width: min(42rem, 90vw); }
+  .hero__copy { top: clamp(5.5rem, 13vh, 9rem); left: var(--v-edge); max-width: min(42rem, 90vw); }
   .hero__label { display: block; margin-bottom: var(--v-4); }
   .hero__copy .v-display { font-size: clamp(2.1rem, 1.25rem + 2.7vw, 3.55rem); line-height: 1.06; max-width: 24ch; }
   .hero__title { display: grid; gap: .04em; }
@@ -103,11 +105,11 @@
   .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); margin-top: var(--v-6); }
   .hero__tel { text-decoration: none; color: var(--v-ink); font-size: var(--v-t-sm); display: inline-flex; align-items: center; min-height: 44px; gap: .35em; }
   .hero__tel b { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-  .hero__note { position: absolute; z-index: 3; right: var(--v-gutter); top: auto; bottom: clamp(12rem, 31vh, 18rem); text-align: right; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: .2em .8em; max-width: 28ch;
+  .hero__note { position: absolute; z-index: 3; right: var(--v-edge); top: auto; bottom: clamp(7rem, 16vh, 10rem); text-align: right; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: .2em .8em; max-width: 28ch;
     text-shadow: 0 1px 0 rgb(239 231 216 / .95), 0 0 16px rgb(239 231 216 / .95), 0 0 6px rgb(239 231 216 / .9); }
   .hero__note .v-nums { font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-lg); }
   /* вторая реплика: пять вопросов до первой встречи */
-  .hero__five { top: clamp(5.5rem, 13vh, 9rem); left: var(--v-gutter); max-width: min(40rem, 90vw); }
+  .hero__five { top: clamp(5.5rem, 13vh, 9rem); left: var(--v-edge); max-width: min(40rem, 90vw); }
   .hero__five .v-display { font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.7rem); line-height: 1.08; max-width: 16ch; }
   .hero__five .v-lede { margin-top: var(--v-4); max-width: 36ch; color: var(--v-ink); }
   .hero__five ol { display: grid; grid-template-columns: max-content max-content; gap: .5em 1.6em; margin-top: var(--v-5); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
@@ -213,7 +215,7 @@
   }
 
   /* ---- 5 · вопрос 3 «Сколько стоит»: фирменный ход – линия встреч ---------------- */
-  .price { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); grid-template-rows: auto auto; grid-template-areas: "head chart" "stack chart"; gap: var(--v-6) var(--v-8); align-content: center; align-items: start; padding: 4.5rem var(--v-gutter) var(--v-6); }
+  .price { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); grid-template-rows: auto auto; grid-template-areas: "head chart" "stack chart"; gap: var(--v-6) var(--v-8); align-content: center; align-items: start; padding: 4.5rem var(--v-edge) var(--v-6); }
   .price__head { grid-area: head; align-self: end; }
   .price__stack { grid-area: stack; position: relative; min-height: 15rem; }
   .price__head .v-label { display: block; margin-bottom: var(--v-5); }
@@ -239,7 +241,7 @@
   .chart__cap { margin-top: var(--v-4); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--v-2) var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
   .chart__cap b { color: var(--v-ink); font-weight: 500; }
   @media (max-width: 860px) {
-    .price { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; grid-template-areas: "head" "chart" "stack"; gap: var(--v-4); align-content: start; align-items: start; padding: 4.4rem var(--v-gutter) var(--v-5); }
+    .price { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; grid-template-areas: "head" "chart" "stack"; gap: var(--v-4); align-content: start; align-items: start; padding: 4.4rem var(--v-edge) var(--v-5); }
     .price__head { align-self: start; }
     .chart { width: min(100%, 22rem); max-height: 26svh; justify-self: start; }
     .chart__svg { max-height: 24svh; width: auto; margin-inline: auto; }
@@ -276,7 +278,7 @@
   /* ---- 7 · вопрос 5 «Как записаться»: вечерний рисунок, финал и футер ----------- */
   .close__art { position: absolute; z-index: 1; right: var(--v-gutter); top: 50%; transform: translateY(-50%); width: min(52vw, 44rem); margin: 0; aspect-ratio: 16 / 9; }
   .close__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-  .close { position: relative; z-index: 3; height: 100%; display: grid; grid-template-rows: 1fr auto; padding: 0 var(--v-gutter); }
+  .close { position: relative; z-index: 3; height: 100%; display: grid; grid-template-rows: 1fr auto; padding: 0 var(--v-edge); }
   .close__inner { align-self: center; max-width: 46rem; padding-top: var(--v-9); }
   .close__inner .v-label { display: block; margin-bottom: var(--v-5); }
   .close__inner .v-display { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.9rem); line-height: 1.02; max-width: 16ch; }
@@ -286,7 +288,7 @@
   .close__tel { grid-column: 1 / -1; font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-xl); text-decoration: none; color: var(--v-ink); display: inline-block; padding-block: .3em; margin-bottom: var(--v-1); letter-spacing: -0.01em; justify-self: start; }
   .close__meta b { color: var(--v-ink); font-weight: 500; }
   .close__meta a:not(.close__tel) { color: var(--v-ink); display: inline-block; padding-block: .25em; }
-  .foot { display: grid; grid-template-columns: auto 1fr auto; gap: var(--v-4) var(--v-6); align-items: baseline; margin: 0 calc(-1 * var(--v-gutter)); padding: var(--v-6) var(--v-gutter); border-top: 1px solid var(--v-hair);
+  .foot { display: grid; grid-template-columns: auto 1fr auto; gap: var(--v-4) var(--v-6); align-items: baseline; margin: 0 calc(-1 * var(--v-edge)); padding: var(--v-6) var(--v-edge); border-top: 1px solid var(--v-hair);
     background: rgb(239 231 216 / .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: var(--v-t-xs); color: var(--v-ink-soft); }
   .foot a { color: var(--v-ink-soft); }
   .foot__warn { grid-column: 1 / -1; color: var(--v-ink); font-weight: 500; letter-spacing: .01em; }
@@ -297,7 +299,7 @@
     .close__inner .v-display { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 2.6rem); max-width: none; }
     .close__meta { grid-template-columns: 1fr; gap: var(--v-2); margin-top: var(--v-6); }
     .close__tel { font-size: var(--v-t-lg); }
-    .foot { grid-template-columns: 1fr; gap: var(--v-2); font-size: var(--v-t-sm); padding: var(--v-5) var(--v-gutter) calc(var(--v-5) + env(safe-area-inset-bottom)); }
+    .foot { grid-template-columns: 1fr; gap: var(--v-2); font-size: var(--v-t-sm); padding: var(--v-5) var(--v-edge) calc(var(--v-5) + env(safe-area-inset-bottom)); }
     .foot__more { display: none; }
   }
 
@@ -337,6 +339,41 @@
   .v-page h1, .v-page h2, .v-page h3, .v-page .v-display, .v-page .bar__mark, .v-page .hero__note .v-nums,
   .v-page .about__lead, .v-page .facts b, .v-page .close__tel { word-spacing: -0.15em; }
 
+  /* ---- телефон: кнопки в ширину, подписи рисунков не наезжают, ровные отступы ---- */
+  @media (max-width: 860px) {
+    .v-page main .v-btn { width: 100%; justify-content: center; }
+    .pain__fig { margin-bottom: 7.5rem; }
+    .visit__fig { margin-bottom: 2.5rem; }
+    .v-section, .v-section--tight { padding-block: 3.5rem; }
+    .price { align-content: center; }
+  }
+  /* ---- телефон: цена без «пина» – все позиции подряд, без пустого экрана ---- */
+  .cena-flow { height: auto !important; }
+  .cena-flow [data-v-stage] { position: static !important; height: auto !important; overflow: visible !important; }
+  .cena-flow .price { display: flex; flex-direction: column; gap: 2rem; height: auto; padding: 3.5rem var(--v-edge); align-content: stretch; }
+  .cena-flow .price__head { order: 1; }
+  .cena-flow .chart { order: 2; width: min(100%, 24rem); max-height: none; }
+  .cena-flow .price__stack { order: 3; min-height: 0; display: grid; gap: 1.75rem; }
+  .cena-flow .price__item { position: static !important; opacity: 1 !important; transform: none !important; max-width: none; }
+  .cena-flow .price__item p { display: block !important; }
+  /* ---- телефон: первый экран без «пина» – оффер и пять вопросов подряд, без пустой сцены ---- */
+  .top-flow { height: auto !important; }
+  .top-flow [data-v-stage] { position: static !important; height: auto !important; overflow: visible !important; display: flex !important; flex-direction: column; }
+  .top-flow .v-copy { position: static !important; max-width: none !important; }
+  .top-flow .hero__copy { order: 1; padding: 5.5rem var(--v-edge) 0; }
+  .top-flow .hero__five { order: 2; padding: 2.5rem var(--v-edge) 0; }
+  .top-flow .hero__art { position: relative; order: 3; width: auto; height: auto; margin: 2rem var(--v-edge) 3rem; aspect-ratio: 16 / 9; }
+  .top-flow [data-v-cue] { opacity: 1 !important; transform: none !important; }
+  .top-flow .hero__art-ready { clip-path: none !important; }
+  .top-flow .hero__note { display: none; }
+  /* ---- телефон: финал без «пина» – текст, кнопки и подвал подряд ---- */
+  .zapis-flow { height: auto !important; }
+  .zapis-flow [data-v-stage] { position: static !important; height: auto !important; overflow: visible !important; }
+  .zapis-flow .close { height: auto; display: block; padding: 3.5rem var(--v-edge) 0; }
+  .zapis-flow .close__inner { padding-top: 0; }
+  .zapis-flow .close__art { display: none; }
+  .zapis-flow [data-v-cue] { opacity: 1 !important; transform: none !important; }
+  .zapis-flow .foot { margin: 2.5rem calc(-1 * var(--v-edge)) 0; }
 </style>
 </head>
 <body>
@@ -643,7 +680,7 @@
         </figure>
         <div class="close">
           <div class="close__inner">
-            <div data-v-cue="0.04">
+            <div data-v-cue="0">
               <span class="v-label"><span class="q">Вопрос 5</span> · Как записаться</span>
               <h2 class="v-display">Записаться можно одним сообщением</h2>
               <p>Не нужно звонить и объяснять, зачем идти. Напишите «здравствуйте» – договоримся о времени и ответим на вопросы до встречи.</p>
@@ -676,9 +713,61 @@
 <script>
   // На телефоне пины короче: правим data-v-span до монтирования движка.
   if (window.matchMedia('(max-width: 860px)').matches) {
-    document.getElementById('top').setAttribute('data-v-span', '1.7');
-    document.getElementById('cena').setAttribute('data-v-span', '2.5');
+    var topAct = document.getElementById('top');
+    if (topAct) { topAct.setAttribute('data-v-act', 'flow'); topAct.removeAttribute('data-v-span'); topAct.classList.add('top-flow'); }
+    var zapisAct = document.getElementById('zapis');
+    if (zapisAct) { zapisAct.setAttribute('data-v-act', 'flow'); zapisAct.removeAttribute('data-v-span'); zapisAct.classList.add('zapis-flow'); }
+    var cenaAct = document.getElementById('cena');
+    if (cenaAct) { cenaAct.setAttribute('data-v-act', 'flow'); cenaAct.removeAttribute('data-v-span'); cenaAct.classList.add('cena-flow'); }
+    document.getElementById('cena').setAttribute('data-v-span', '1.4');
   }
+  // Общий левый край и место подписи: считаем в пикселях, чтобы совпадало с .v-wrap
+  (function () {
+    var stage = document.querySelector('#top [data-v-stage]');
+    var pfig = document.querySelector('.pain__fig');
+    var cta = document.querySelector('.hero__cta');
+    var btn = document.querySelector('.hero__cta .v-btn');
+    var art = document.querySelector('.hero__art');
+    var note = document.querySelector('.hero__note');
+    if (!stage || !btn) return;
+    function layout() {
+      var w = document.documentElement.clientWidth;
+      var fs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      var gutter = Math.max(1.25 * fs, Math.min(0.04 * w, 4 * fs));
+      var edge = Math.max(gutter, (w - 76 * fs) / 2);
+      document.documentElement.style.setProperty('--v-edge-px', edge + 'px');
+      var mobile = window.matchMedia('(max-width: 860px)').matches;
+      if (mobile) {
+        if (pfig) pfig.style.marginBottom = '7.5rem';
+        if (note) { note.style.top = ''; note.style.bottom = ''; }
+        if (document.getElementById('top').classList.contains('top-flow')) {
+          if (art) { art.style.height = ''; art.style.bottom = ''; art.style.display = ''; }
+          return;
+        }
+        if (!art) return;
+        var sm = stage.getBoundingClientRect(), bm = (cta || btn).getBoundingClientRect();
+        var free = sm.height - (bm.bottom - sm.top) - 24;
+        art.style.bottom = '0';
+        if (free < 110) { art.style.display = 'none'; return; }
+        art.style.display = '';
+        art.style.height = Math.min(free, sm.height * 0.27) + 'px';
+        return;
+      }
+      if (pfig) pfig.style.marginBottom = '';
+      if (!art || !note) return;
+      art.style.height = '';
+      art.style.display = '';
+      var s = stage.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      var btnTop = b.top - s.top;
+      art.style.bottom = Math.round(s.height - btnTop + 20) + 'px';
+      note.style.bottom = 'auto';
+      note.style.top = Math.round(btnTop + b.height / 2 - note.offsetHeight / 2) + 'px';
+    }
+    window.addEventListener('resize', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    layout();
+  })();
+
   Vibe.mount(document.querySelector('.v-page'));
 
   // Шапка: подложка после 40 px прокрутки.
