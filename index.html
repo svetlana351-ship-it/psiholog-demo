@@ -20,22 +20,30 @@
 <link rel="preload" as="image" href="assets/hero.svg" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vibe.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"{{имя}} – психолог","description":"Психологическое консультирование взрослых: первая встреча – знакомство, цена и формат до записи, онлайн и очно.","url":"{{ссылка-сайта}}","image":"{{ссылка-сайта}}/assets/og.jpg","telephone":"{{телефон}}","priceRange":"{{цена}} ₽","areaServed":"{{город}}","address":{"@type":"PostalAddress","addressLocality":"{{город}}","addressCountry":"RU"}}
 </script>
 <style>
-  /* ---- тема: палитра Б «тёплая бумага + графит», шрифты Literata + Golos Text ---- */
+  @font-face {
+    font-family: "Buka Mono";
+    src: url("assets/fonts/BukaMono-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* ---- тема: палитра В «крафт + зелёная ручка» (VS-40), шрифты Buka Mono + Manrope ---- */
   .v-page {
-    --v-canvas: #f2efe8; --v-surface: #fbf9f4;
-    --v-ink: #26242a; --v-ink-soft: #5f5a62;            /* 5,8:1 на холсте */
-    --v-accent: #3a3740; --v-accent-ink: #f8f6f3;       /* кнопка 10,8:1 */
-    --v-accent-deep: #3a3740;
-    --v-shadow-color: 45 40 44;
-    --v-font-display: "Literata", "PT Serif", Georgia, serif;
-    --v-font-text: "Golos Text", "Segoe UI", system-ui, sans-serif;
+    --v-canvas: #efe7d8; --v-surface: #f9f5ec;
+    --v-ink: #26211b; --v-ink-soft: #625b4c;            /* 5,5:1 на холсте */
+    --v-accent: #3f7a4f; --v-accent-ink: #f4f8f2;       /* кнопка 4,8:1 */
+    --v-accent-deep: #2f5f3c;
+    --v-heading: #215524;
+    --v-shadow-color: 50 42 30;
+    --v-font-display: "Buka Mono", "PT Mono", ui-monospace, monospace;
+    --v-font-text: "Manrope", "Segoe UI", system-ui, sans-serif;
     --v-display-weight: 500;
     --v-track-tight: -0.012em;
     --v-radius: 10px;
@@ -45,25 +53,25 @@
     --v-t-sm: clamp(0.9375rem, 0.9rem + 0.18vw, 1rem);
     --v-section: clamp(3.75rem, 8vw, 7.5rem);
   }
-  html, body { margin: 0; background: #f2efe8; }
+  html, body { margin: 0; background: #efe7d8; }
   body { -webkit-font-smoothing: antialiased; }
   .v-page .v-lede { font-weight: 400; }
   .v-page .v-label { font-weight: 500; letter-spacing: .1em; }
   .v-page .v-btn { font-size: var(--v-t-sm); justify-content: center; text-align: center; }
   .v-page .v-display { font-family: var(--v-font-display); font-weight: 500; letter-spacing: -0.012em; }
-  .q { color: var(--v-ink-soft); }
+  .q { color: var(--v-accent-deep); }
+  .v-page h1, .v-page h2, .v-page h3 { color: var(--v-heading); }
   main section { scroll-margin-top: 5rem; }
 
   /* ---- шапка ------------------------------------------------------------------ */
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--v-4);
     padding: var(--v-3) var(--v-gutter);
-    background: rgb(242 239 232 / 0); transition: background-color .3s var(--v-ease-out), box-shadow .3s var(--v-ease-out); }
-  .bar.is-scrolled { background: rgb(242 239 232 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--v-hair); }
+    background: rgb(239 231 216 / 0); transition: background-color .3s var(--v-ease-out), box-shadow .3s var(--v-ease-out); }
+  .bar.is-scrolled { background: rgb(239 231 216 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--v-hair); }
   .bar__mark { font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-lg); letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; white-space: nowrap; }
   .bar__mark svg { width: 1.05em; height: 1.05em; flex: none; }
   .qnav { display: flex; gap: var(--v-5); font-size: var(--v-t-sm); }
   .qnav a { text-decoration: none; color: var(--v-ink-soft); display: inline-flex; align-items: center; gap: .4em; min-height: 44px; transition: color .16s var(--v-ease-out); }
-  .qnav a b { font-family: var(--v-font-text); font-weight: 600; font-size: var(--v-t-xs); color: var(--v-ink); font-variant-numeric: tabular-nums; }
   @media (hover: hover) and (pointer: fine) { .qnav a:hover { color: var(--v-ink); } }
   .bar__right { display: flex; align-items: center; gap: var(--v-4); }
   .bar__tel { text-decoration: none; font-weight: 500; font-size: var(--v-t-sm); color: var(--v-ink); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-2); white-space: nowrap; }
@@ -78,13 +86,16 @@
 
   /* ---- 1 · hero: комната рисунком, оффер слева, шторка «комната готова» --------- */
   /* рисунок комнаты: живёт прямо на бумаге страницы, справа внизу; шторка «дорисовывает» второе кресло */
-  .hero__art { position: absolute; z-index: 1; right: var(--v-gutter); bottom: clamp(3.5rem, 9vh, 7rem); width: min(48vw, 40rem); margin: 0; aspect-ratio: 16 / 9; }
+  .hero__art { position: absolute; z-index: 1; right: var(--v-gutter); bottom: clamp(13rem, 33vh, 20rem); width: min(52vw, 42rem); margin: 0; aspect-ratio: 16 / 9; }
   .hero__art-layer { position: absolute; inset: 0; display: block; }
   .hero__art-layer img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   .hero__art-ready { clip-path: inset(100% 0 0 0); }
-  .hero__copy { top: clamp(5.5rem, 13vh, 9rem); max-width: min(42rem, 90vw); }
+  .hero__copy { top: clamp(5.5rem, 13vh, 9rem); left: var(--v-gutter); max-width: min(42rem, 90vw); }
   .hero__label { display: block; margin-bottom: var(--v-4); }
-  .hero__copy .v-display { font-size: clamp(2.1rem, 1.25rem + 2.7vw, 3.55rem); line-height: 1.06; max-width: 20ch; }
+  .hero__copy .v-display { font-size: clamp(2.1rem, 1.25rem + 2.7vw, 3.55rem); line-height: 1.06; max-width: 24ch; }
+  .hero__title { display: grid; gap: .04em; }
+  .hero__title-lead { font-size: 1.32em; line-height: .92; }
+  .hero__title-rest { font-size: .76em; line-height: 1.14; }
   .hero__copy .v-lede { margin-top: var(--v-5); max-width: 38ch; color: var(--v-ink); }
   .v-page .hero__pluses { margin-top: 1.75rem; display: grid; grid-template-columns: max-content max-content; justify-content: start; gap: var(--v-2) var(--v-6); font-size: var(--v-t-sm); color: var(--v-ink); }
   .hero__pluses li { display: flex; gap: .55em; align-items: baseline; }
@@ -92,17 +103,16 @@
   .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); margin-top: var(--v-6); }
   .hero__tel { text-decoration: none; color: var(--v-ink); font-size: var(--v-t-sm); display: inline-flex; align-items: center; min-height: 44px; gap: .35em; }
   .hero__tel b { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-  .hero__note { position: absolute; z-index: 3; right: var(--v-gutter); top: clamp(6.5rem, 15vh, 10rem); text-align: right; display: grid; gap: .25em; max-width: 20ch;
-    text-shadow: 0 1px 0 rgb(242 239 232 / .95), 0 0 16px rgb(242 239 232 / .95), 0 0 6px rgb(242 239 232 / .9); }
+  .hero__note { position: absolute; z-index: 3; right: var(--v-gutter); top: clamp(6.5rem, 15vh, 10rem); text-align: right; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: .2em .8em; max-width: 28ch;
+    text-shadow: 0 1px 0 rgb(239 231 216 / .95), 0 0 16px rgb(239 231 216 / .95), 0 0 6px rgb(239 231 216 / .9); }
   .hero__note .v-nums { font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-lg); }
-  .hero__note span:last-child { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
   /* вторая реплика: пять вопросов до первой встречи */
-  .hero__five { top: clamp(5.5rem, 13vh, 9rem); max-width: min(40rem, 90vw); }
+  .hero__five { top: clamp(5.5rem, 13vh, 9rem); left: var(--v-gutter); max-width: min(40rem, 90vw); }
   .hero__five .v-display { font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.7rem); line-height: 1.08; max-width: 16ch; }
   .hero__five .v-lede { margin-top: var(--v-4); max-width: 36ch; color: var(--v-ink); }
   .hero__five ol { display: grid; grid-template-columns: max-content max-content; gap: .5em 1.6em; margin-top: var(--v-5); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
-  .hero__five ol li { display: inline-flex; align-items: baseline; gap: .35em; }
-  .hero__five ol b { font-family: var(--v-font-text); font-weight: 600; color: var(--v-ink); font-size: var(--v-t-xs); }
+  .hero__five ol li { display: inline-flex; align-items: center; gap: .55em; }
+  .q-ico { width: 1.65em; height: 1.65em; flex: none; color: var(--v-ink); overflow: visible; }
   @media (max-width: 860px) {
     .hero__art { right: 0; bottom: 0; width: 100%; max-width: none; aspect-ratio: auto; height: clamp(13rem, 27vh, 17rem); }
     .hero__art img { object-position: 50% 100%; }
@@ -236,6 +246,7 @@
     .price__head .v-label { margin-bottom: var(--v-2); }
     .price__head p { display: none; }
     .price__stack { min-height: 12rem; }
+    .chart__cap { display: none; }
     .price__item h3 { font-size: var(--v-t-lg); }
     .price__item p { font-size: var(--v-t-sm); max-width: none; }
     .chart__cap { margin-top: var(--v-2); font-size: var(--v-t-xs); }
@@ -246,23 +257,24 @@
   .about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--v-8) var(--v-9); align-items: start; }
   .about__head .v-label { display: block; margin-bottom: var(--v-5); }
   .about__head .v-display { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.1rem); max-width: 20ch; }
-  .v-page .about__lead { margin-top: var(--v-6); font-family: var(--v-font-display); font-weight: 400; font-size: clamp(1.15rem, 1rem + .7vw, 1.45rem); line-height: 1.45; max-width: 44ch; text-wrap: pretty; }
+  .v-page .about__lead { margin-top: var(--v-6); font-family: var(--v-font-display); font-weight: 500; font-size: clamp(1.15rem, 1rem + .7vw, 1.45rem); line-height: 1.45; max-width: 44ch; text-wrap: pretty; }
   .about__text { margin-top: var(--v-5); color: var(--v-ink-soft); max-width: 52ch; text-wrap: pretty; display: grid; gap: var(--v-3); }
   .carte { padding: var(--v-6); border-radius: var(--v-radius); background: var(--v-surface); box-shadow: var(--v-e1); display: grid; gap: var(--v-5); }
   .carte .v-label { color: var(--v-ink-soft); }
   .facts { display: grid; gap: 0; }
   .facts li { padding: var(--v-4) 0; border-top: 1px solid var(--v-hair); display: grid; gap: var(--v-1); }
   .facts li:last-child { border-bottom: 1px solid var(--v-hair); }
-  .facts b { font-weight: 500; font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: -0.01em; line-height: 1.2; }
+  .facts b { font-weight: 400; font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: -0.01em; line-height: 1.2; }
   .facts span { color: var(--v-ink-soft); font-size: var(--v-t-sm); max-width: 42ch; text-wrap: pretty; }
   @media (max-width: 900px) {
     .about { grid-template-columns: 1fr; gap: var(--v-6); }
     .about__head .v-display { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.2rem); }
     .carte { padding: var(--v-5); }
+    .about__photo { max-width: 22rem; }
   }
 
   /* ---- 7 · вопрос 5 «Как записаться»: вечерний рисунок, финал и футер ----------- */
-  .close__art { position: absolute; z-index: 1; right: var(--v-gutter); top: 50%; transform: translateY(-50%); width: min(40vw, 32rem); margin: 0; aspect-ratio: 16 / 9; }
+  .close__art { position: absolute; z-index: 1; right: var(--v-gutter); top: 50%; transform: translateY(-50%); width: min(52vw, 44rem); margin: 0; aspect-ratio: 16 / 9; }
   .close__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   .close { position: relative; z-index: 3; height: 100%; display: grid; grid-template-rows: 1fr auto; padding: 0 var(--v-gutter); }
   .close__inner { align-self: center; max-width: 46rem; padding-top: var(--v-9); }
@@ -275,7 +287,7 @@
   .close__meta b { color: var(--v-ink); font-weight: 500; }
   .close__meta a:not(.close__tel) { color: var(--v-ink); display: inline-block; padding-block: .25em; }
   .foot { display: grid; grid-template-columns: auto 1fr auto; gap: var(--v-4) var(--v-6); align-items: baseline; margin: 0 calc(-1 * var(--v-gutter)); padding: var(--v-6) var(--v-gutter); border-top: 1px solid var(--v-hair);
-    background: rgb(242 239 232 / .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: var(--v-t-xs); color: var(--v-ink-soft); }
+    background: rgb(239 231 216 / .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: var(--v-t-xs); color: var(--v-ink-soft); }
   .foot a { color: var(--v-ink-soft); }
   .foot__warn { grid-column: 1 / -1; color: var(--v-ink); font-weight: 500; letter-spacing: .01em; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -288,6 +300,43 @@
     .foot { grid-template-columns: 1fr; gap: var(--v-2); font-size: var(--v-t-sm); padding: var(--v-5) var(--v-gutter) calc(var(--v-5) + env(safe-area-inset-bottom)); }
     .foot__more { display: none; }
   }
+
+  /* ---- палитра В: зелёная ручка отмечает главное – запросы, шаги, линию встреч ---- */
+  .usl__list li::before { color: var(--v-accent-deep); }
+  .steps::before { background: rgb(63 122 79 / .3); }
+  .steps li::before { box-shadow: inset 0 0 0 1px rgb(63 122 79 / .4); }
+  .steps li::after { background: var(--v-accent); }
+  .chart__line { stroke: var(--v-accent-deep); stroke-opacity: .8; }
+  .dot { fill: var(--v-canvas); stroke: var(--v-accent-deep); stroke-opacity: .7; }
+  .dot--key { fill: var(--v-accent); }
+  .dot-label--key { fill: var(--v-accent-deep); }
+  .mark { stroke: var(--v-accent); }
+  .turn { background: #fbf7ee; border: 1px solid rgb(47 41 33 / .07); }
+  .turn .v-label { color: var(--v-accent-deep); }
+  .turn .v-label::after { content: ""; display: block; width: 2.4rem; height: 2px; margin-top: .5rem; background: var(--v-accent); opacity: .55; }
+  .carte { background: #fbf7ee; border: 1px solid rgb(47 41 33 / .07); }
+
+  /* ---- блок «Меня зовут»: фото справа, факты широкой плашкой снизу ---- */
+  .about__photo { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--v-radius); box-shadow: var(--v-e1); align-self: start; background: var(--v-surface); }
+  .about__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+  .carte--wide { margin-top: var(--v-8); padding: var(--v-6) var(--v-7); display: block; }
+  .carte--wide .facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--v-6); row-gap: 0; }
+  @media (max-width: 1020px) { .carte--wide .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .carte--wide .facts { grid-template-columns: 1fr; } }
+  .carte--wide .facts li { border-bottom: 0; padding: var(--v-4) 0; align-content: start; }
+  .carte--wide .facts b { font-size: .95rem; letter-spacing: 0; overflow-wrap: normal; }
+
+  /* ---- кнопки: шире и с мягким зелёным свечением ---- */
+  .v-page .v-btn { box-shadow: 0 6px 20px rgb(63 122 79 / .24), 0 0 24px rgb(63 122 79 / .24); }
+  .v-page .v-btn:hover { box-shadow: 0 8px 28px rgb(63 122 79 / .32), 0 0 32px rgb(63 122 79 / .32); }
+  .v-page .v-btn--ghost { box-shadow: inset 0 0 0 1px var(--v-hair-strong); }
+  .v-page .v-btn--ghost.v-btn--glow { box-shadow: inset 0 0 0 1px rgb(63 122 79 / .5), 0 0 18px rgb(63 122 79 / .16); }
+  .v-page .v-btn--ghost.v-btn--glow:hover { box-shadow: inset 0 0 0 1px var(--v-accent), 0 0 24px rgb(63 122 79 / .24); }
+  .v-btn--wide { min-width: 17.5rem; justify-content: center; text-align: center; }
+  /* Buka Mono: моноширинный пробел шире обычного – поджимаем между словами */
+  .v-page h1, .v-page h2, .v-page h3, .v-page .v-display, .v-page .bar__mark, .v-page .hero__note .v-nums,
+  .v-page .about__lead, .v-page .facts b, .v-page .close__tel { word-spacing: -0.15em; }
+
 </style>
 </head>
 <body>
@@ -296,16 +345,16 @@
 
   <header class="bar">
     <a class="bar__mark" href="#top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 23 C 10 15, 14 11, 22 9 C 22 17, 18 21, 10 23 Z" fill="currentColor"/><path d="M10 23 C 14 19, 17 16, 21 12" stroke="#f2efe8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 23 C 10 15, 14 11, 22 9 C 22 17, 18 21, 10 23 Z" fill="currentColor"/><path d="M10 23 C 14 19, 17 16, 21 12" stroke="#efe7d8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
       {{имя}}
     </a>
     <nav class="qnav" aria-label="Пять вопросов до первой встречи">
       <a href="#zaprosy">С чем работаю</a>
-      <a href="#chelovek"><b>1</b>Мой ли человек</a>
-      <a href="#vstrecha"><b>2</b>Как проходит</a>
-      <a href="#cena"><b>3</b>Сколько стоит</a>
-      <a href="#obo-mne"><b>4</b>Обо мне</a>
-      <a href="#zapis"><b>5</b>Записаться</a>
+      <a href="#chelovek">Мой ли человек</a>
+      <a href="#vstrecha">Как проходит</a>
+      <a href="#cena">Сколько стоит</a>
+      <a href="#obo-mne">Обо мне</a>
+      <a href="#zapis">Записаться</a>
     </nav>
     <div class="bar__right">
       <a class="bar__tel" href="tel:{{телефон}}">{{телефон}}</a>
@@ -316,7 +365,7 @@
   <main>
 
     <!-- 1 · УЗНАВАНИЕ: комната рисунком справа. При скролле «дорисовывается» второе кресло и столик с чаем -->
-    <section id="top" data-v-act="pin" data-v-span="2.2" data-v-drift="#f2efe8" aria-label="Психолог {{имя}}">
+    <section id="top" data-v-act="pin" data-v-span="2.2" data-v-drift="#efe7d8" aria-label="Психолог {{имя}}">
       <div data-v-stage>
         <figure class="hero__art">
           <picture class="hero__art-layer">
@@ -332,12 +381,14 @@
         <div class="hero__note" data-v-cue="0 0.6 0" data-v-rise="0">
           <span class="v-label">Приём по записи</span>
           <span class="v-nums">{{часы}}</span>
-          <span>Онлайн и в {{город}}</span>
         </div>
 
         <div class="v-copy hero__copy" data-v-cue="0 0.6 0 0.12">
           <span class="v-label hero__label">Частная практика для взрослых · онлайн и очно</span>
-          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Психолог: сначала знакомство, потом работа</h1>
+          <h1 class="v-display v-display--xl hero__title">
+            <span class="hero__title-lead">Психолог</span>
+            <span class="hero__title-rest">сначала знакомство,<br>потом работа</span>
+          </h1>
           <p class="v-lede">Первая встреча – разговор о том, с чем пришли. Продолжать или нет, решаете вы, без обязательств.</p>
           <ul class="hero__pluses" aria-label="Что важно знать заранее">
             <li>Онлайн из любого города или в кабинете</li>
@@ -346,7 +397,7 @@
             <li>Всё, что вы расскажете, остаётся между нами</li>
           </ul>
           <div class="hero__cta">
-            <a class="v-btn" href="{{ссылка-записи}}" target="_blank" rel="noopener">Записаться</a>
+            <a class="v-btn v-btn--wide" href="{{ссылка-записи}}" target="_blank" rel="noopener">Записаться</a>
             <a class="hero__tel" href="tel:{{телефон}}">или позвоните <b>{{телефон}}</b></a>
           </div>
         </div>
@@ -355,18 +406,54 @@
           <h2 class="v-display">Пять вопросов, которые задают до первой встречи</h2>
           <p class="v-lede">Отвечаю на них здесь, пока вы дома, – а не когда вы уже сидите напротив незнакомого человека.</p>
           <ol>
-            <li><b>1</b>Мой ли это человек?</li>
-            <li><b>2</b>Как проходит встреча?</li>
-            <li><b>3</b>Сколько это стоит?</li>
-            <li><b>4</b>Кто вас встретит?</li>
-            <li><b>5</b>Как записаться?</li>
+            <li>
+              <svg class="q-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="9.2" cy="10" r="3.1" fill="#93a089" fill-opacity=".46"/>
+                <path d="M3.8 18.6c0-2.9 2.3-4.8 5.4-4.8s5.4 1.9 5.4 4.8"/>
+                <path d="M15.4 7.2a3.1 3.1 0 0 1 0 5.6"/>
+                <path d="M16.2 14c2.4.4 4 2.1 4 4.6"/>
+              </svg>
+              Мой ли это человек?
+            </li>
+            <li>
+              <svg class="q-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M5.5 10.5h9V15a4.5 4.5 0 0 1-9 0Z" fill="#93a089" fill-opacity=".46"/>
+                <path d="M14.5 12h1.7a2 2 0 0 1 0 4h-1.7"/>
+                <path d="M7.6 7.4c-.6-.9.6-1.6 0-2.5M10.6 7.4c-.6-.9.6-1.6 0-2.5"/>
+                <path d="M4.5 21h11"/>
+              </svg>
+              Как проходит встреча?
+            </li>
+            <li>
+              <svg class="q-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="11.5" r="7" fill="#93a089" fill-opacity=".42"/>
+                <path d="M12 7.5v8.5"/>
+                <path d="M9.4 9.4h3.7a1.8 1.8 0 0 1 0 3.6H9.4"/>
+              </svg>
+              Сколько это стоит?
+            </li>
+            <li>
+              <svg class="q-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="5" y="3.5" width="14" height="17" rx="2" fill="#93a089" fill-opacity=".34"/>
+                <circle cx="12" cy="9.6" r="2.3"/>
+                <path d="M7.9 17.3c.4-2.2 2.1-3.5 4.1-3.5s3.7 1.3 4.1 3.5"/>
+              </svg>
+              Кто вас встретит?
+            </li>
+            <li>
+              <svg class="q-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M4.5 6h15v9.5h-8.6L6.6 19v-3.5H4.5Z" fill="#93a089" fill-opacity=".46"/>
+                <path d="M8 9.5h8M8 12.2h5"/>
+              </svg>
+              Как записаться?
+            </li>
           </ol>
         </div>
       </div>
     </section>
 
     <!-- 2 · ВЫБОР: с чем приходят -->
-    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#fbf9f4" id="zaprosy" aria-label="С чем приходят">
+    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#f4eee2" id="zaprosy" aria-label="С чем приходят">
       <div class="v-wrap usl">
         <div class="usl__head" data-v-in data-v-stagger="70">
           <h2 class="v-display">Запросы, с которыми я работаю</h2>
@@ -382,13 +469,13 @@
         </ol>
         <div class="usl__foot" data-v-in data-v-in-self>
           <p>Не нашли свой запрос? Напишите одним сообщением, что беспокоит: скажу, работаю ли с этим, и как начать.</p>
-          <a class="v-btn v-btn--ghost" href="{{ссылка-записи}}" target="_blank" rel="noopener">Записаться</a>
+          <a class="v-btn v-btn--ghost v-btn--wide v-btn--glow" href="{{ссылка-записи}}" target="_blank" rel="noopener">Записаться</a>
         </div>
       </div>
     </section>
 
     <!-- 3 · ВОПРОС 1: мой ли это человек. Комната слева, правила справа -->
-    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#f2efe8" id="chelovek" aria-label="Вопрос 1: мой ли это человек?">
+    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#efe7d8" id="chelovek" aria-label="Вопрос 1: мой ли это человек?">
       <div class="v-wrap pain">
         <figure class="pain__fig">
           <div class="v-layer" data-v-parallax="-0.22">
@@ -427,7 +514,7 @@
     </section>
 
     <!-- 4 · ВОПРОС 2: как проходит встреча. Пять шагов вдоль линии, стол у окна -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#fbf9f4" id="vstrecha" aria-label="Вопрос 2: как проходит встреча">
+    <section class="v-section" data-v-act="flow" data-v-drift="#f4eee2" id="vstrecha" aria-label="Вопрос 2: как проходит встреча">
       <div class="v-wrap visit">
         <div class="visit__copy" data-v-in data-v-stagger="70">
           <span class="v-label"><span class="q">Вопрос 2</span> · Как проходит встреча</span>
@@ -455,7 +542,7 @@
     </section>
 
     <!-- 5 · ВОПРОС 3: сколько стоит. Фирменный ход – «линия встреч» -->
-    <section id="cena" data-v-act="pin" data-v-span="2.9" data-v-drift="#f2efe8" aria-label="Вопрос 3: сколько это стоит">
+    <section id="cena" data-v-act="pin" data-v-span="2.9" data-v-drift="#efe7d8" aria-label="Вопрос 3: сколько это стоит">
       <div data-v-stage>
         <div class="price">
           <div class="price__head" data-v-cue="0 1 0 0" data-v-rise="0">
@@ -520,7 +607,7 @@
     </section>
 
     <!-- 6 · ВОПРОС 4: кто вас встретит. Без портрета-заглушки: текст и факты -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#fbf9f4" id="obo-mne" aria-label="Вопрос 4: кто вас встретит">
+    <section class="v-section" data-v-act="flow" data-v-drift="#f4eee2" id="obo-mne" aria-label="Вопрос 4: кто вас встретит">
       <div class="v-wrap about">
         <div class="about__head" data-v-in data-v-stagger="80">
           <span class="v-label"><span class="q">Вопрос 4</span> · Кто вас встретит</span>
@@ -531,7 +618,12 @@
             <p>Психолог не «читает мысли» и не выдаёт готовые решения. Мы вместе смотрим на то, что вам мешает, и ищем, что можно с этим сделать – в темпе, который выдерживаете.</p>
           </div>
         </div>
-        <aside class="carte" data-v-in data-v-stagger="80" aria-label="Образование, подход и границы работы">
+        <figure class="about__photo" data-v-in data-v-stagger="80">
+          <img src="assets/portrait.webp" alt="Портрет психолога" width="1200" height="1500" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="v-wrap">
+        <aside class="carte carte--wide" data-v-in aria-label="Образование, подход и границы работы">
           <ul class="facts">
             <li><b>Образование</b><span>{{образование}}</span></li>
             <li><b>Подход</b><span>{{подход}}</span></li>
@@ -544,10 +636,10 @@
     </section>
 
     <!-- 7 · ВОПРОС 5: как записаться. Вечерняя комната, финал и футер -->
-    <section data-v-act="pin" data-v-span="1.3" data-v-drift="#f2efe8" id="zapis" aria-label="Вопрос 5: как записаться">
+    <section data-v-act="pin" data-v-span="1.3" data-v-drift="#efe7d8" id="zapis" aria-label="Вопрос 5: как записаться">
       <div data-v-stage>
         <figure class="close__art">
-          <img src="assets/dusk.svg" alt="Вечерняя комната: два кресла у тёмного окна, тёплая лампа, столик с чаем" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/final.svg" alt="Стол у окна: телефон с сообщением, чашка чая, блокнот и растение" width="1600" height="900" loading="lazy" decoding="async">
         </figure>
         <div class="close">
           <div class="close__inner">
@@ -556,8 +648,8 @@
               <h2 class="v-display">Записаться можно одним сообщением</h2>
               <p>Не нужно звонить и объяснять, зачем идти. Напишите «здравствуйте» – договоримся о времени и ответим на вопросы до встречи.</p>
               <div class="close__btns">
-                <a class="v-btn" href="{{ссылка-записи}}" target="_blank" rel="noopener" data-v-magnet="0.22" data-v-rise="0">Записаться</a>
-                <a class="v-btn v-btn--ghost" href="tel:{{телефон}}">Позвонить</a>
+                <a class="v-btn v-btn--wide" href="{{ссылка-записи}}" target="_blank" rel="noopener" data-v-magnet="0.22" data-v-rise="0">Записаться</a>
+                <a class="v-btn v-btn--ghost v-btn--wide" href="tel:{{телефон}}">Позвонить</a>
               </div>
             </div>
             <div class="close__meta" data-v-cue="0.1">
